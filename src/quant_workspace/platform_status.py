@@ -20,6 +20,23 @@ from quant_workspace.runtime_readiness import check_runtime
 
 SCHEMA = "quant.platform-status/v1"
 
+STATUS_LABELS = {
+    "attention_required": "有项目需要处理",
+    "observed": "检查记录已生成",
+    "present": "已找到源码",
+    "missing": "未找到源码",
+    "outside_workspace": "目录位于工作区之外",
+    "evidence_missing": "缺少配置中列出的文件",
+    "unverifiable": "无法读取源码版本",
+    "not_checked": "尚未检查",
+    "not_run": "尚未运行验收",
+    "not_in_candidate": "未纳入本次验收",
+    "verified_in_combination": "指定版本组合已通过验收",
+    "not_observed": "尚未检查运行进程",
+    "ready": "已就绪",
+    "blocked": "检查未通过",
+}
+
 
 def workflow_status(snapshot: dict) -> dict:
     """Evaluate explicitly required jobs, never a workflow's aggregate green badge.
@@ -241,11 +258,11 @@ def render_status(report: dict) -> str:
                 f"<td>{escape(value)}</td>"
                 for value in (
                     row["id"],
-                    source["source_status"],
-                    source["revision"] or "unknown",
-                    row["installation"]["status"],
-                    row["acceptance"],
-                    row["running"]["status"],
+                    STATUS_LABELS.get(source["source_status"], source["source_status"]),
+                    source["revision"] or "未取得版本",
+                    STATUS_LABELS.get(row["installation"]["status"], row["installation"]["status"]),
+                    STATUS_LABELS.get(row["acceptance"], row["acceptance"]),
+                    STATUS_LABELS.get(row["running"]["status"], row["running"]["status"]),
                 )
             )
             + "</tr>"
@@ -257,11 +274,11 @@ def render_status(report: dict) -> str:
         "<title>量化平台状态</title><style>body{font:15px system-ui;margin:2rem;color:#172536}"
         "table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5df;padding:.65rem;text-align:left}"
         "td{overflow-wrap:anywhere}pre{white-space:pre-wrap}header{max-width:75ch}</style>"
-        "<header><h1>量化平台状态</h1><p>源码、安装环境、指定组合验收和运行状态分别展示。"
-        "未检查、未执行、被阻断均不代表通过；运行服务没有进程证据时保持未观测。</p>"
-        f"<p>观测：{escape(report['observed_at'])} · {escape(report['status'])}</p></header>"
+        "<header><h1>量化平台状态</h1><p>查看各仓库的源码、安装环境、版本组合验收和运行情况。</p>"
+        f"<p>检查时间：{escape(report['observed_at'])} · "
+        f"{escape(STATUS_LABELS.get(report['status'], report['status']))}</p></header>"
         "<table><thead><tr><th>仓库</th><th>源码</th><th>提交</th><th>安装环境</th>"
         "<th>组合验收</th><th>运行服务</th></tr></thead><tbody>"
         + "".join(rows)
-        + f"</tbody></table><details><summary>完整证据、能力与边界</summary><pre>{payload}</pre></details></html>\n"
+        + f"</tbody></table><details><summary>查看完整检查记录与问题详情</summary><pre>{payload}</pre></details></html>\n"
     )
