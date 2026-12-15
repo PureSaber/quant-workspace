@@ -34,6 +34,20 @@ pip install -e ".[dev]"
 
 ## Usage
 
+日常维护先在本仓根目录运行以下命令。默认按相邻仓库布局解析，`QUANT_WORKSPACE_ROOT` 可指定共同父目录。核对输出的项目目录、提交和缺失的证据路径。能力清单反映源码情况，实际解释器用 `doctor --profile` 检查。
+
+```bash
+quant-workspace --config configs/platform.workspace.yaml show
+quant-workspace --config configs/platform.workspace.yaml path a-share-multifactor outputs
+quant-workspace --config configs/platform.workspace.yaml capabilities --inventory
+```
+
+Studio 的模板执行使用各自解释器。环境交付页另读 `QUANT_STUDIO_DELIVERY_CONFIG`，所需工作区、解释器、源码根目录、环境声明与状态目录见 [Studio 环境交付说明](https://github.com/PureSaber/quant-studio/blob/main/docs/NEXT_RESEARCH_WORKFLOW.md)。先核对服务实际运行环境，发布指针变化不会自动重启网页。
+
+### 兼容示例
+
+下列命令使用 `default.workspace.yaml` 的旧范围和示例根目录；首次运行前请覆盖根路径。`desktop.workspace.yaml` 保留历史桌面布局。两者均不用于盘点当前 26 仓。
+
 ```bash
 quant-workspace --config configs/default.workspace.yaml show
 quant-workspace --config configs/default.workspace.yaml path a-share-multifactor outputs
