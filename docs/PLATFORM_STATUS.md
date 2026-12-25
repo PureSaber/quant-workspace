@@ -43,6 +43,6 @@ quant-workspace platform-status --source-root D:/prepared --profile runtime.json
 
 ## 能力目录和发行范围
 
-开发清单现覆盖26仓，新增互换和策略适配器。历史M8的14仓固定发行成员与提交不变；新仓库不自动继承历史认证。目录列出已有期权市场扩展模块，避免把基础入口的限制当成整个仓库的限制。
+日常维护范围见[平台清单](../configs/platform.workspace.yaml)。运行 `quant-workspace --config configs/platform.workspace.yaml capabilities --inventory` 可核对当前仓库数量和源码路径。M8 发布清单保留固定的 14 个仓库及其提交。
 
 每次发布继续使用既有`release-candidate → prepare-release → accept-release → activate-release`流程。平台状态用于核对这些步骤的证据和差异，服务切换仍是独立操作。跨仓升级应保存新候选和新验收，保留旧候选及研究产物。
