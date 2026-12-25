@@ -8,7 +8,7 @@ Central path resolver, immutable `StackManifest 1.0.0` producer, and strict `M7C
 
 ## 当前平台范围
 
-日常开发和维护使用[26仓配置](configs/platform.workspace.yaml)。历史桌面配置保留旧项目；M8不可变发行仍使用原来的14仓配置。两者不能互换，当前HEAD也不会因仓库属于发行清单而自动获得认证。
+日常开发和维护使用[29仓配置](configs/platform.workspace.yaml)。历史桌面配置保留旧项目；M8不可变发行仍使用原来的14仓配置。两者不能互换，当前HEAD也不会因仓库属于发行清单而自动获得认证。
 
 ```sh
 quant-workspace capabilities
@@ -46,7 +46,7 @@ Studio 的模板执行使用各自解释器。环境交付页另读 `QUANT_STUDI
 
 ### 兼容示例
 
-下列命令使用 `default.workspace.yaml` 的旧范围和示例根目录；首次运行前请覆盖根路径。`desktop.workspace.yaml` 保留历史桌面布局。两者均不用于盘点当前 26 仓。
+下列命令使用 `default.workspace.yaml` 的旧范围和示例根目录；首次运行前请覆盖根路径。`desktop.workspace.yaml` 保留历史桌面布局。两者均不用于盘点当前 29 仓。
 
 ```bash
 quant-workspace --config configs/default.workspace.yaml show
