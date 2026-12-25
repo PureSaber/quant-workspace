@@ -1,17 +1,17 @@
 {
   "schema": "quant.etf-stack/v1",
   "repositories": {
-    "quant-data-kit": "ad3440700b226497c40093197f1df4321b49d1e8",
-    "quant-factors": "1c798bc737bc92fa5eca85dd0663dc608104f721",
-    "quant-lab": "4c48f8a678c8d29a7dc46294c99f0e668cd6c52b",
-    "quant-execution": "8423726a9d80b6509d2c016a7478fc0f40a29774",
-    "quant-portfolio": "7cba8409559fb1625e88b15b983a446e2e6e61d6",
-    "quant-risk-monitor": "e26117c792b08477ff131d3c876c0bde4c1f05b1",
-    "a-share-multifactor": "711559be4d66f4d1c9387a004587b0848ca004c6",
-    "quant-report-hub": "dcc52c675623d4fd9f331914990b1899b744fca9",
-    "quant-pipeline": "e2272a513fff8ad3a7e7a81ceab9254d38fc9fd0",
-    "quant-workspace": "20205b595f6533027b91ccf774435724c4df84ab",
-    "quant-studio": "61fe418b1700e96135fd6a7fb344c3f3dbad6816"
+    "quant-workspace": "ac954418e7f4d20ecd9fef68383a6cd6ada52d46",
+    "quant-data-kit": "b269d2499ca7c45a45acedc7b46332bf41bfbd98",
+    "quant-factors": "118ce22e7be11a3af8a1ffb7f301cd238d904761",
+    "quant-lab": "5196e92fa2b0bf938cea9b372f7419ae39596445",
+    "quant-execution": "8b1c31841d716a84e339f30c423cf1a17b1c4f56",
+    "quant-portfolio": "793afd04119d231759a5410de2553a31f9c05078",
+    "quant-risk-monitor": "5515a984f7dd2c9883ac8ea64f36a7177fbbb3ab",
+    "a-share-multifactor": "666fb76ddd1675a6831246932d68dfc6f62590b1",
+    "quant-report-hub": "18baaaf9f9ce0d43891da2aaf1f0a8ee0957a6f7",
+    "quant-pipeline": "d9c4b44f395876d008d12e6bcf47b20e415a22bb",
+    "quant-studio": "808820cde4d8fc812dcc81039d9a389b92482c5d"
   },
-  "requirements_sha256": "40c2a507b91e4c5fe88c2b22e5347599853be5656b10af0c83546ab951bae096"
+  "requirements_sha256": "eaf89034c5706f8f43ac07b144b514a66d01acd74cb58360510bd644cc8e689e"
 }

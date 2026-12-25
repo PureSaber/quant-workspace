@@ -7,6 +7,43 @@ checkouts, paused accounts, input data and earlier environments remain separate.
 The workspace library pin is the existing tested library revision; these profile
 scripts are copied separately into the new runtime and do not require a library change.
 
+## Separate paper fixture and source audit
+
+The research environment uses quant-execution 0.6.0. The sibling paper demo
+uses 0.5.1 and quant-data-kit 0.8.1. Use **different new directories** for the
+two installs. Local installs require full clones with the exact Git objects,
+including the commits behind the old tags. Do not mix their site-packages.
+
+```powershell
+python profiles/etf-daily/bootstrap.py --root ./research-runtime --source-root ../
+python profiles/etf-daily/bootstrap.py --paper --root ./paper-runtime --source-root ../
+./research-runtime/env/Scripts/python.exe -I profiles/etf-daily/bootstrap.py --root ./research-runtime --verify-installed
+./paper-runtime/env/Scripts/python.exe -I profiles/etf-daily/bootstrap.py --paper --root ./paper-runtime --verify-installed
+./research-runtime/env/Scripts/python.exe -I profiles/etf-daily/audit_sources.py --source-root ../
+```
+
+For a disposable sibling demo workspace, put the research Scripts directory
+first on PATH, followed by the paper Scripts directory. The paper runtime
+supplies quant-paper and quant-regime. Research supplies quant-pipe,
+quant-pipe-demo, quant-risk and quant-lab. Point QUANT_STUDIO_RUNS_ROOT at
+the trusted runs directory to collect standard v2 outputs. A warming-up
+report still means risk cannot be evaluated.
+
+The profile pins override individual repositories' direct Git URLs when
+installing with --no-deps. Verification checks actual VCS revisions, package
+trees, the external lock and the active dependency graph in each runtime.
+Run pip check in both environments as well.
+
+Run audit_sources.py from a source checkout with Python 3.12. It reads
+pyproject.toml at the pinned Git objects, skips development extras and
+checks coverage of configs/v2.release.workspace.yaml. The additional
+application pins in applications.json cover Agent, crypto basis and futures
+spread plus their compatible Lab source. They are for source inspection only.
+These applications still need their own environments and external dependencies.
+The audit lists every Git URL that does not end in the selected commit,
+including tag references. It does not certify tag equality or replace the
+workspace release gate.
+
 ## Install and launch
 
 ```powershell
