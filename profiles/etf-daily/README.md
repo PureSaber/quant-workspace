@@ -6,6 +6,10 @@ checkouts, paused accounts, input data and earlier environments remain separate.
 `stack.json` pins all eleven repositories and the dependency-lock SHA256.
 The workspace library pin is the existing tested library revision; these profile
 scripts are copied separately into the new runtime and do not require a library change.
+This profile targets the four-ETF workflow. Its pinned Studio and portfolio
+versions predate the general `/portfolio` workspace. Keep that workspace on
+its own installation. Existing installations are verified with their saved
+profile, not the latest source manifest.
 
 ## Separate paper fixture and source audit
 
@@ -26,7 +30,8 @@ For a disposable sibling demo workspace, put the research Scripts directory
 first on PATH, followed by the paper Scripts directory. The paper runtime
 supplies quant-paper and quant-regime. Research supplies quant-pipe,
 quant-pipe-demo, quant-risk and quant-lab. Point QUANT_STUDIO_RUNS_ROOT at
-the trusted runs directory to collect standard v2 outputs. A warming-up
+the trusted runs directory to collect standard v2 outputs, including individual
+ETF attempts. A warming-up
 report still means risk cannot be evaluated.
 
 The profile pins override individual repositories' direct Git URLs when
