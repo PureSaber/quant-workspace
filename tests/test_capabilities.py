@@ -110,7 +110,25 @@ def test_capabilities_cli_is_available_without_a_workspace_config(capsys):
     assert len(result["projects"]) == 29
 
 
-def test_inventory_cli_exits_nonzero_when_sources_are_missing(tmp_path, capsys):
+def test_research_links_cover_state_selection_and_portfolio_workflows():
+    catalog = load_capabilities()
+    edges = {(link["from"], link["to"]) for link in catalog["relationships"]}
+    assert len(edges) == len(catalog["relationships"])
+    assert {
+        ("quant-factors", "a-share-multifactor"),
+        ("quant-regime", "quant-timing"),
+        ("quant-timing", "quant-paper-sim"),
+        ("quant-paper-sim", "quant-risk-monitor"),
+        ("quant-crypto-research", "quant-cta"),
+        ("quant-portfolio", "quant-cta"),
+        ("quant-studio", "quant-portfolio"),
+        ("quant-futures-spread", "quant-agent"),
+        ("quant-agent", "quant-lab"),
+    } <= edges
+
+
+def test_inventory_cli_exits_nonzero_when_sources_are_missing(tmp_path, capsys, monkeypatch):
+    monkeypatch.delenv("QUANT_WORKSPACE_ROOT", raising=False)
     config = tmp_path / "workspace.yaml"
     config.write_text("root: .\nprojects: {}\n", encoding="utf-8")
     assert main(["--config", str(config), "capabilities", "--inventory"]) == 2

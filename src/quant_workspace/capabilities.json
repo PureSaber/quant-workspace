@@ -49,7 +49,8 @@
         "衍生品不可变数据包、CSV 导入及受限 Dataway/Databento 采集",
         "公司并购事件SQLite追加修订库、历史可见读取和行级哈希（离线合成验收通过）",
         "任意已登记文件的不可变命名输入包，复用CAS字节与依赖保护；不自动释放引用",
-        "在既有不可变 CAS 上登记派生依赖与修订影响闭包；相同代码/控制下旧新输入配对差异"
+        "在既有不可变 CAS 上登记派生依赖与修订影响闭包；相同代码/控制下旧新输入配对差异",
+        "研究文件预览、导入与版本读取"
       ],
       "entrypoints": [
         "qdk-validate",
@@ -57,7 +58,8 @@
         "python -m quant_data_kit",
         "quant_data_kit.us_research.corporate_events.import_events/asof_events",
         "quant_data_kit.input_bundles.InputBundleStore",
-        "quant_data_kit.revision_impact.RevisionRegistry"
+        "quant_data_kit.revision_impact.RevisionRegistry",
+        "qdk-research-intake"
       ],
       "contracts": [
         "行情快照与SHA-256清单",
@@ -103,7 +105,8 @@
         "docs/input-bundles.md",
         "src/quant_data_kit/revision_impact.py",
         "tests/test_revision_impact.py",
-        "docs/REVISION_IMPACT.md"
+        "docs/REVISION_IMPACT.md",
+        "docs/RESEARCH_INTAKE.md"
       ]
     },
     {
@@ -118,15 +121,19 @@
         "共享因子",
         "历史可见性",
         "IC衰减与中性化诊断",
-        "完整公开因子族目录，输入字段/窗口/接口与源码哈希；保留历史默认目录"
+        "完整公开因子族目录，输入字段/窗口/接口与源码哈希；保留历史默认目录",
+        "按预测期比较原始与残差 Rank IC，检查新增因子的独立信息"
       ],
       "entrypoints": [
         "quant-factors compute/list",
-        "quant-factors list --all --json"
+        "quant-factors list --all --json",
+        "quant-factors screen",
+        "quant_factors.research.factor_report"
       ],
       "contracts": [
         "因子面板",
-        "因子诊断JSON"
+        "因子诊断JSON",
+        "coverage 与 incremental 筛选结果"
       ],
       "data_status": "消费上游数据；无真实available_at时仅为日终假设",
       "gaps": [
@@ -138,7 +145,9 @@
         "src/quant_factors/research.py",
         "src/quant_factors/catalog.py",
         "tests/test_catalog.py",
-        "docs/COMPLETE_CATALOG.md"
+        "docs/COMPLETE_CATALOG.md",
+        "docs/momentum-low-volatility.md",
+        "src/quant_factors/core.py"
       ]
     },
     {
@@ -219,7 +228,8 @@
         "缓存、因子与全收益基准的独立只读预检",
         "风险约束与账本回放",
         "保留风险模型的等权对照及显式基准定义的六维配对反事实",
-        "仅改变现金缓冲比例或趋势资格筛选的原生配对研究"
+        "仅改变现金缓冲比例或趋势资格筛选的原生配对研究",
+        "动量与低波动组合的持仓、成交与扣费表现对照"
       ],
       "entrypoints": [
         "asm-fetch",
@@ -227,13 +237,15 @@
         "asm-decision",
         "asm-disclosures",
         "python -m a_share_multifactor.preflight",
-        "EquityResearchExecutor"
+        "EquityResearchExecutor",
+        "python -m a_share_multifactor.ic_smoke"
       ],
       "contracts": [
         "quant.research-recipe/v1",
         "asm.quantile-preflight/v1",
         "a-share.disclosures/v1",
-        "standard/v2"
+        "standard/v2",
+        "ic_summary.csv、ic_decay.csv 与 backtest_stats.csv"
       ],
       "data_status": "四ETF真实日线历史研究；六维27账本及现金缓冲/趋势筛选两组30账本完成原生核验，原收益及基准路径复现；全部重用189个市场日期，不增加独立样本；r4前向窗口尚未开始",
       "gaps": [
@@ -247,7 +259,9 @@
         "src/a_share_multifactor/preflight.py",
         "src/a_share_multifactor/paired_research.py",
         "src/a_share_multifactor/disclosures.py",
-        "docs/DISCLOSURE_IMPORT.md"
+        "docs/DISCLOSURE_IMPORT.md",
+        "src/a_share_multifactor/factors.py",
+        "docs/momentum-low-volatility.md"
       ]
     },
     {
@@ -265,7 +279,8 @@
         "带收益口径的统一绩效导出",
         "独立固定栈的分红场景：训练价格选择冻结、阶段事实PIT裁剪、UTC账户时间线与T+2交收",
         "分红权益、发行人换汇、实际付款及多币种全账户估值；实际到账与未到账声明互斥",
-        "规范生命周期摘要与全场景实例ID校验、真实依赖模块/文件/原始Git内容绑定、原生磁盘重放与失败拒绝"
+        "规范生命周期摘要与全场景实例ID校验、真实依赖模块/文件/原始Git内容绑定、原生磁盘重放与失败拒绝",
+        "按子账户核对训练、留出、基准和成本情景"
       ],
       "entrypoints": [
         "quant-hk fetch/preflight/run",
@@ -277,7 +292,8 @@
         "standard/v1",
         "standard/v2探索性导出",
         "quant-hk-dividend-scenario/v1",
-        "quant-hk-dividend-scenario-result/v1"
+        "quant-hk-dividend-scenario-result/v1",
+        "常规研究的 holdout/standard/v2"
       ],
       "data_status": "既有真实研究仍为181日探索性价格收益。新分红场景在独立锁定栈完成离线软件验证及磁盘重放；默认v1/v2每版73份业务文件与基线逐字节相同。场景不输出Lab排名产品，investable/rankable/market_admission_certified均为false；未新增Studio模板、市场回测或独立前向。29条HKEX分钟索引仍只按captured_only处理",
       "gaps": [
@@ -311,7 +327,8 @@
         "v2适配",
         "连续样本外与同成本基准统一导出",
         "数据包和静态研究配置的原生只读预检及Studio接入",
-        "现金/固定换股并购的概率口径、完成/失败情景和借券约束对冲提案（离线合成验收通过）"
+        "现金/固定换股并购的概率口径、完成/失败情景和借券约束对冲提案（离线合成验收通过）",
+        "分开验收账户研究与事件统计，逐账户校验已导出文件"
       ],
       "entrypoints": [
         "us-research demo/preflight/run/verify/fetch-sec/fetch-yahoo",
@@ -361,20 +378,23 @@
         "完整归档订单与条款的逐日账本重放核验",
         "公募现金分红净值再投资；累计净值独立现金核对与不支持拆分拒绝",
         "原生报告viewport、中文表头、局部键盘横滚与复现信息换行",
-        "固定投资者资本FOF费用/现金利息/可逆业绩准备金/费用后高水位，欠付费用占用可用现金，逐日回放与HTML/CSV核对"
+        "固定投资者资本FOF费用/现金利息/可逆业绩准备金/费用后高水位，欠付费用占用可用现金，逐日回放与HTML/CSV核对",
+        "用归档输入与运行清单重建 FOF，核对逐日资金与订单"
       ],
       "entrypoints": [
         "python -m quant_fund.cli",
         "streamlit run app.py",
         "quant-fund run --dataset DATA --config CONFIG --out NEW_DIR",
-        "quant-fund verify-run RUN_DIR"
+        "quant-fund verify-run RUN_DIR",
+        "python -m quant_fund.cli verify-run"
       ],
       "contracts": [
         "只读平台快照",
         "quant-fund.research-run@2",
         "quant-fund.research-run@1旧静态兼容",
         "standard/v2探索性导出",
-        "quant-fund.preflight/v1"
+        "quant-fund.preflight/v1",
+        "inputs/、manifest.json、nav.csv 与 orders.csv"
       ],
       "data_status": "固定资本FOF经济账与原生申赎账本已做本地软件回归和报告重放核对；公开净值样本是有限范围历史资料，采集日不等于历史披露日。真实历史条款、权益与实际到账仍未认证。",
       "gaps": [
@@ -406,7 +426,10 @@
       "id": "quant-futures-spread",
       "layer": "application",
       "assets": [
-        "期货价差"
+        "期货价差",
+        "海外期货",
+        "外汇",
+        "利率与信用"
       ],
       "capabilities": [
         "价差信号",
@@ -415,17 +438,21 @@
         "成本与收益报告",
         "与回放共用静态校验的原生只读fixture预检及输入变化拒绝",
         "Studio离线样例预检、精确本金及原生事件账本展示",
-        "独立海外期货环境：原始月份合约、期限结构、跨月价差和因果换月"
+        "独立海外期货环境：原始月份合约、期限结构、跨月价差和因果换月",
+        "即期与远期外汇、国债利率、公司债及债券 ETF 研究"
       ],
       "entrypoints": [
         "qfs-certified-backtest",
         "qfs-certified-backtest --preflight",
-        "run_backtest.py"
+        "run_backtest.py",
+        "international/ 中的 qfs-global",
+        "macro/ 中的 quant-macro"
       ],
       "contracts": [
         "standard/v2认证fixture",
         "legacy研究输出",
-        "quant-futures-spread.preflight/v1"
+        "quant-futures-spread.preflight/v1",
+        "独立子项目的预检、研究报告与核验记录"
       ],
       "data_status": "真实收盘价小样本仅研究；认证路径仍为fixture",
       "gaps": [
@@ -438,7 +465,10 @@
         "README.md",
         "pyproject.toml",
         "qfs_certified/preflight.py",
-        "international/README.md"
+        "international/README.md",
+        "macro/README.md",
+        "international/pyproject.toml",
+        "macro/pyproject.toml"
       ]
     },
     {
@@ -453,7 +483,8 @@
         "双腿完整成交校验",
         "资金费与保证金fixture",
         "与回放共用双源校验的原生只读fixture预检及输入变化拒绝",
-        "显式初始本金、币种及maker/taker参数；Studio原生事件账本展示"
+        "显式初始本金、币种及maker/taker参数；Studio原生事件账本展示",
+        "按资金费事件、升水和双腿报价时效生成 BTC 现货与永续交易指令"
       ],
       "entrypoints": [
         "qcb-run-fixture",
@@ -464,7 +495,7 @@
         "standard/v2认证fixture",
         "quant-crypto-basis.preflight/v1"
       ],
-      "data_status": "现货轻量抓取有成功记录；真实双腿及规则证据未闭合",
+      "data_status": "Binance 和 OKX 离线样例含 BTC 与 ETH，默认回放 BTC 现货和 USDT 线性永续。",
       "gaps": [
         "永续来源连通性",
         "独立双腿与资金费证据",
@@ -473,7 +504,8 @@
       "evidence": [
         "README.md",
         "pyproject.toml",
-        "src/quant_crypto_basis/preflight.py"
+        "src/quant_crypto_basis/preflight.py",
+        "src/quant_crypto_basis/strategy.py"
       ]
     },
     {
@@ -490,16 +522,20 @@
         "泄漏审计",
         "成本与受限成交计分",
         "共用原生输入对齐和滚动窗口的只读预检",
-        "Studio已有配置文件入口、同参数运行及权重与收益比例展示"
+        "Studio已有配置文件入口、同参数运行及权重与收益比例展示",
+        "配对失效预警、SEC 财报与市场状态条件研究"
       ],
       "entrypoints": [
-        "quant-stat-arb preflight/run"
+        "quant-stat-arb preflight/run",
+        "python -m quant_stat_arb compare",
+        "examples/us_pair_risk.py"
       ],
       "contracts": [
         "standard/v1研究输出",
         "target订单",
         "quant-stat-arb.preflight/v1",
-        "quant-stat-arb.run-context/v1"
+        "quant-stat-arb.run-context/v1",
+        "comparison.csv 与 daily.csv"
       ],
       "data_status": "私有应用；四ETF真实回顾性价格七折回放及Studio GUI已验收。合成与真实价格保留显式来源性质，输入变化和风险验收失败均拒绝成功；借券及成交仍为假设，不自动采集或下单",
       "gaps": [
@@ -511,7 +547,10 @@
         "README.md",
         "src/quant_stat_arb/contract.py",
         "src/quant_stat_arb/preflight.py",
-        ".github/workflows/studio-integration.yml"
+        ".github/workflows/studio-integration.yml",
+        "docs/COMPARISON.md",
+        "docs/PAIR_RISK.md",
+        "examples/us_pair_risk.py"
       ]
     },
     {
@@ -531,11 +570,13 @@
         "原生只读预检与独立成本系数",
         "标准清单保护分折、来源与发布证据；Studio核验展示",
         "按原生期初净资产连接资产、现金、保证金、期货及两项模型成本；独立测试折与匹配敞口对照归因",
-        "固定仓位模型与风格倾斜反事实、联合交互、分量差对账；候选失败阻断、全部候选禁发下游仓位及原生HTML报告"
+        "固定仓位模型与风格倾斜反事实、联合交互、分量差对账；候选失败阻断、全部候选禁发下游仓位及原生HTML报告",
+        "按决策日可用的状态历史限制模型仓位，或以快照限制最新目标"
       ],
       "entrypoints": [
         "python -m quant_timing preflight/run/compare",
-        "python -m quant_timing counterfactual/verify-counterfactual"
+        "python -m quant_timing counterfactual/verify-counterfactual",
+        "python -m quant_timing verify-counterfactual"
       ],
       "contracts": [
         "standard/v1研究输出",
@@ -543,7 +584,8 @@
         "quant-timing.preflight/v1",
         "quant-timing.research-view/v1",
         "quant-timing.return-attribution/v1",
-        "quant-timing.counterfactual/v1"
+        "quant-timing.counterfactual/v1",
+        "position_history.csv、decision.json 与获准发布的 position_scale.json"
       ],
       "data_status": "12组历史比较、120折完成可加总账本归因及Studio展示；另完成固定仓位/风格反事实的32个原生候选，108份基线CSV和12份摘要精确复现，197份原输入与产物未变。146项原生测试及原生HTML验收通过。固定候选族随后接入Studio，真实四候选11区间及37份CSV与既有原生结果一致，7份来源未变；全部候选禁发下游仓位，必需候选失败阻断家族结论，完整原生文件集合变化拒绝展示和下载。不拼接重叠折、不新增前向证据",
       "gaps": [
@@ -559,7 +601,9 @@
         "src/quant_timing/export.py",
         "src/quant_timing/attribution.py",
         "src/quant_timing/counterfactual.py",
-        "docs/COUNTERFACTUALS.md"
+        "docs/COUNTERFACTUALS.md",
+        "src/quant_timing/position.py",
+        "src/quant_timing/io.py"
       ]
     },
     {
@@ -571,21 +615,29 @@
       "capabilities": [
         "市场状态识别",
         "多市场诊断",
-        "仓位缩放建议"
+        "仓位缩放建议",
+        "逐日状态、仓位上限与极端事件研究",
+        "状态切换、宏观发布与修订时点对照"
       ],
       "entrypoints": [
-        "quant-regime detect/detect-multi"
+        "quant-regime detect/detect-multi",
+        "quant-regime history"
       ],
       "contracts": [
-        "position_scale JSON"
+        "含 as_of 和 position_scale 的快照",
+        "history.csv 含 date、observation_at、available_at 和 position_scale"
       ],
-      "data_status": "上游研究元数据；不足样本拒绝输出",
+      "data_status": "默认检测使用合成数据，沪深 300 历史示例读取择时仓的公开指数快照。",
       "gaps": [
         "样本外收益价值与风险校准"
       ],
       "evidence": [
         "README.md",
-        "pyproject.toml"
+        "pyproject.toml",
+        "src/quant_regime/cli.py",
+        "src/quant_regime/events.py",
+        "docs/STATE_RESEARCH.md",
+        "docs/MACRO_LINKAGE.md"
       ]
     },
     {
@@ -599,12 +651,14 @@
         "策略聚合",
         "风险及成本约束分配",
         "等权目标联合预算、持仓、绝对因子及换手约束投影",
-        "冻结代码、控制参数与资金计划的连续账户研究；数据修订下配对重算信号、订单和净值"
+        "冻结代码、控制参数与资金计划的连续账户研究；数据修订下配对重算信号、订单和净值",
+        "Studio 组合回放、周度跟踪及 CTA、加密、指数预测对照"
       ],
       "entrypoints": [
         "quant-portfolio status",
         "research_allocation_weights API",
-        "quant-portfolio freeze-capital-plan/continuous-study/revision-study"
+        "quant-portfolio freeze-capital-plan/continuous-study/revision-study",
+        "scripts/studio_replay.py"
       ],
       "contracts": [
         "NAV与持仓输入",
@@ -612,7 +666,8 @@
         "quant.capital-plan/v1",
         "quant.continuous-study/v1",
         "quant.revision-study/v1",
-        "quant.measurement/v1"
+        "quant.measurement/v1",
+        "组合输入 inputs.csv 与逐期结果 path.csv"
       ],
       "data_status": "消费策略输出；组合会计通过不证明信号有效",
       "gaps": [
@@ -625,7 +680,9 @@
         "pyproject.toml",
         "src/quant_portfolio/continuous_study.py",
         "scripts/run_continuous_demo.py",
-        "docs/CONTINUOUS_CAPITAL.md"
+        "docs/CONTINUOUS_CAPITAL.md",
+        "scripts/studio_replay.py",
+        "docs/STUDIO_REPLAY.md"
       ]
     },
     {
@@ -642,7 +699,8 @@
         "期初可得输入的逐期风险预测与成熟收益校验；组合、主动及单资产总方差评分；完整输入重算和零方差保留",
         "按预定时间窗分别诊断特征、预测、信号、尾部风险、成本、策略收益与操作失败；显式样本和不确定性",
         "Barra风格因子形式XFXᵀ+D、公开PIT风格与行业暴露；固定200家公司历史重建、风险预测及原生组合账本研究",
-        "结构性TE/换手不可行下界证书、风险资产覆盖诊断及独立整数执行目标审计；失败类型与模型晋级分开"
+        "结构性TE/换手不可行下界证书、风险资产覆盖诊断及独立整数执行目标审计；失败类型与模型晋级分开",
+        "逐日检查模拟账户的净值与持仓限额"
       ],
       "entrypoints": [
         "quant-risk check",
@@ -658,7 +716,8 @@
         "quant-risk.forecast-evaluation/v1",
         "quant-risk.forecast-run/v1",
         "quant.model-diagnostic-plan/v1",
-        "quant.model-diagnostics/v1"
+        "quant.model-diagnostics/v1",
+        "alerts.json，跨日净值检查至少需要两个不同日期"
       ],
       "data_status": "四ETF统计代理研究保留；另有固定200家公司、截至2026-09-30的公开历史重建，v3比较22项配置、51,480条预测。2024—2026为已观察历史诊断，不是新增独立前向；模型替换未通过。不等同于MSCI商业Barra或历史全市场覆盖",
       "gaps": [
@@ -681,7 +740,8 @@
         "docs/MODEL_DIAGNOSTICS.md",
         "docs/BARRA_200_V3.md",
         "research/public_a_share/FAILURE_REPAIR.md",
-        "research/public_a_share/README.md"
+        "research/public_a_share/README.md",
+        "src/quant_risk_monitor/input_validation.py"
       ]
     },
     {
@@ -697,7 +757,8 @@
         "信号、配置与保存状态前置条件的独立只读预检",
         "权威日志与全部投影只读核验",
         "独立备份及空目录恢复；完整嵌套归档哈希、版本和规则核验",
-        "真实独立进程中断、锁释放及幂等重试验收"
+        "真实独立进程中断、锁释放及幂等重试验收",
+        "按信号日核对外部仓位快照的观测时间与有效期"
       ],
       "entrypoints": [
         "quant-paper init/step/status/preflight/verify/backup/restore"
@@ -714,7 +775,8 @@
       ],
       "evidence": [
         "README.md",
-        "pyproject.toml"
+        "pyproject.toml",
+        "src/quant_paper_sim/readers/signals.py"
       ]
     },
     {
@@ -732,7 +794,8 @@
         "报告编排",
         "同库事务批次提交、子任务租约和取消、显式失败重试；复用原Worker和共享CAS输入",
         "可选 Linux Docker 执行隔离；只读输入、独立客户端配置、断网、资源及输出限制和整容器清理",
-        "独立ETF运维入口：保留冻结执行环境，按原窗口调度、分类故障、预览恢复、核验账户并推导六交易日运维验收"
+        "独立ETF运维入口：保留冻结执行环境，按原窗口调度、分类故障、预览恢复、核验账户并推导六交易日运维验收",
+        "每日模拟示例核验首日账本，跨日风险尚不可评估时保留告警并继续出报告"
       ],
       "entrypoints": [
         "quant-pipe run",
@@ -740,7 +803,9 @@
         "python -m quant_pipeline.research_paper inspect",
         "python -m quant_pipeline.durable_client capabilities/batch-submit/batch-get/batch-list/batch-cancel/batch-retry",
         "python -m quant_pipeline.isolation --policy POLICY --inputs INPUTS --output NEW_DIRECTORY -- COMMAND",
-        "python -m quant_pipeline.etf_operations status/tick/recover-plan/recover-execute"
+        "python -m quant_pipeline.etf_operations status/tick/recover-plan/recover-execute",
+        "quant-pipe-demo risk-report",
+        "quant-pipe-demo scan"
       ],
       "contracts": [
         "quant.research-recipe/v1",
@@ -753,7 +818,8 @@
         "quant.research-isolation-result/v1",
         "quant.etf-operations/v1",
         "quant.etf-operation/v1",
-        "quant.etf-recovery-plan/v1"
+        "quant.etf-recovery-plan/v1",
+        "首日预热保留 evaluation_status=unavailable"
       ],
       "data_status": "流程及只读账户检查可用；检查核验保存证据，不刷新行情或增加自然前向天数",
       "gaps": [
@@ -776,7 +842,9 @@
         "docs/research-isolation.md",
         "docs/etf-operations.md",
         "tests/test_etf_operations.py",
-        "tests/test_etf_frozen_worker.py"
+        "tests/test_etf_frozen_worker.py",
+        "configs/daily_paper.yaml",
+        "src/quant_pipeline/paper_demo.py"
       ]
     },
     {
@@ -793,12 +861,15 @@
         "只读实验登记库",
         "限定字段和取值的配对干预计划、三参考收益差分解",
         "版本化经济计量声明；原生比较/研究排名入口拒绝口径不完整、不同或未完成的结果",
-        "独立 Decimal 金融基准调用真实上游 API；记录预先期望、残差、反例及固定源码"
+        "独立 Decimal 金融基准调用真实上游 API；记录预先期望、残差、反例及固定源码",
+        "扫描单次运行或汇总目录的直属子运行，按产物识别研究类型"
       ],
       "entrypoints": [
         "quant-lab scan/export html",
         "quant_measurement.validate_measurement/validate_observations/compare_measurements",
-        "python -m quant_benchmarks --sources SOURCES --out NEW_DIRECTORY"
+        "python -m quant_benchmarks --sources SOURCES --out NEW_DIRECTORY",
+        "quant-lab validate",
+        "quant-lab list"
       ],
       "contracts": [
         "standard/v1",
@@ -818,7 +889,9 @@
         "src/quant_lab/measurement.py",
         "src/quant_benchmarks/oracle.py",
         "docs/measurement.md",
-        "docs/financial-benchmarks.md"
+        "docs/financial-benchmarks.md",
+        "src/quant_lab/scanner.py",
+        "tests/test_scanner_identity.py"
       ]
     },
     {
@@ -838,7 +911,8 @@
         "带数据性质、区间及年化口径的实验对比",
         "完整候选、家族缺失与失败重试历史展示",
         "经原生账本核验的配对研究、三基准切换、分折净收益和回撤及残差展示",
-        "原生 standard/v2 同口径报告；以期初本金复合净简单收益，禁止隐式补齐日期和单位"
+        "原生 standard/v2 同口径报告；以期初本金复合净简单收益，禁止隐式补齐日期和单位",
+        "分别读取实验索引与模拟决策目录，汇总研究记录和账户结果"
       ],
       "entrypoints": [
         "quant-report run",
@@ -887,12 +961,14 @@
         "研究证据检查",
         "项目/Notebook/原生运行/Lab证据联邦与显式研究复核，保留失败尝试及失效证据；生命周期不授予执行权限",
         "答案与候选证据包分离的助手评测：财务计算、遗漏、冲突、比较口径、可得时间和拒答；离线无标签基线",
-        "在线节点显式QUANT_AGENT_LLM_OK授权、enable_llm门禁和默认run_dir路径脱敏；temperature已接线"
+        "在线节点显式QUANT_AGENT_LLM_OK授权、enable_llm门禁和默认run_dir路径脱敏；temperature已接线",
+        "识别 v2 清单中的项目名；按 A 股多因子或期货价差适配器复盘"
       ],
       "entrypoints": [
         "quant-review run",
         "quant-research-workflow federate --manifest MANIFEST --review-directory REVIEWS",
-        "quant-assistant-eval export/baseline/score/self-test"
+        "quant-assistant-eval export/baseline/score/self-test",
+        "quant-review detect"
       ],
       "contracts": [
         "review_manifest.json",
@@ -900,7 +976,8 @@
         "quant.research-review/v1",
         "quant.assistant-cases/v1",
         "quant.assistant-submission/v1",
-        "quant.assistant-assessment/v1"
+        "quant.assistant-assessment/v1",
+        "review_manifest.json 与 experiment-log/ 中的报告"
       ],
       "data_status": "运行后审查；不执行券商交易",
       "gaps": [
@@ -920,7 +997,9 @@
         "benchmarks/assistant-v1/evaluator/labels.json",
         "src/quant_agent/nodes/pipeline.py",
         "docs/DATA_POLICY.md",
-        "tests/test_llm_policy.py"
+        "tests/test_llm_policy.py",
+        "src/quant_agent/adapters/base.py",
+        "src/quant_agent/adapters/futures_spread.py"
       ]
     },
     {
@@ -961,14 +1040,16 @@
         "持久化研究批次页面和能力探测，配置的Pipeline仍在独立环境执行",
         "平台状态页：当前进程身份、启动源码和磁盘漂移，以及最近一次工作区检查结果",
         "Notebook 可显式选择研究隔离政策，收集执行证据并显示不支持环境的拒绝原因",
-        "ETF中文今日状态、独立数据与账户日期、只读核验及15分钟有效的恢复预览确认"
+        "ETF中文今日状态、独立数据与账户日期、只读核验及15分钟有效的恢复预览确认",
+        "组合与预测页面调用独立回放脚本，展示周度结果与策略对照"
       ],
       "entrypoints": [
         "python -m quant_studio serve/check",
         "/platform-status",
         "/durable-research",
         "/projects/{id}/evidence",
-        "/today"
+        "/today",
+        "/portfolio"
       ],
       "contracts": [
         "模板请求",
@@ -1023,7 +1104,9 @@
         "RESEARCH_EVIDENCE.md",
         "tests/test_project_evidence.py",
         "docs/etf-operations.md",
-        "tests/test_etf_operations_web.py"
+        "tests/test_etf_operations_web.py",
+        "src/quant_studio/combination.py",
+        "src/quant_studio/project_assistant.py"
       ]
     },
     {
@@ -1066,7 +1149,7 @@
         "quant.release-acceptance/v1",
         "quant.transfer-manifest/v1"
       ],
-      "data_status": "区分26仓维护范围和14仓历史发行范围；新增候选不自动继承历史认证",
+      "data_status": "日常维护范围见 configs/platform.workspace.yaml，历史 M8 发行使用固定的 14 仓清单。",
       "gaps": [
         "源码盘点和依赖环境检查不替代应用运行及跨仓业务验收",
         "institutional-research尚未运行验证、发布或固定新依赖组合",
@@ -1086,7 +1169,8 @@
         "src/quant_workspace/platform_status.py",
         "profiles/evidence-research/README.md",
         "docs/etf-windows-schedule.md",
-        "tests/test_etf_scheduler.py"
+        "tests/test_etf_scheduler.py",
+        "docs/RESEARCH_LINKS.md"
       ]
     },
     {
@@ -1098,10 +1182,12 @@
       "capabilities": [
         "跨仓健康检查",
         "维护治理",
-        "工作区操作记录"
+        "工作区操作记录",
+        "核验固定 M8 配置、仓库版本与发布证据"
       ],
       "entrypoints": [
-        "scripts/health-check.ps1"
+        "scripts/health-check.ps1",
+        "python scripts/m8_stack_health.py validate-config"
       ],
       "contracts": [
         "健康检查日志"
@@ -1112,7 +1198,9 @@
       ],
       "evidence": [
         "README.md",
-        "scripts/health-check.ps1"
+        "scripts/health-check.ps1",
+        "scripts/m8_stack_health.py",
+        "config/m8-stack.json"
       ]
     },
     {
@@ -1125,10 +1213,14 @@
         "仓库地图",
         "研究边界",
         "决策记录",
-        "验收证据索引"
+        "验收证据索引",
+        "多仓研究工作流、文档规范与实验记录模板"
       ],
       "entrypoints": [
-        "Markdown文档"
+        "Markdown文档",
+        "repos.md",
+        "DOCUMENTATION.md",
+        "experiment-log/README.md"
       ],
       "contracts": [
         "contracts/m8",
@@ -1140,30 +1232,37 @@
       ],
       "evidence": [
         "repos.md",
-        "validation/m8/M8_STATUS.md"
+        "validation/m8/M8_STATUS.md",
+        "DOCUMENTATION.md",
+        "experiment-log/README.md"
       ]
     },
     {
       "id": "quant-options",
       "layer": "research",
       "assets": [
-        "期权"
+        "期权",
+        "可转债"
       ],
       "capabilities": [
         "BSM/Black-76/CRR 定价、IV 与 Greeks",
         "期权链/原始 IV 切片、多腿情景",
         "共享精确账户的历史回放",
         "多市场双边期权链质量、分组Greeks、汇率情景和后续BBO对冲成本研究（离线合成验收通过）",
-        "市场扩展已有曲面校准/插值、美式离散分红及生命周期模块；普通期权入口的边界不代表整个仓库范围"
+        "市场扩展已有曲面校准/插值、美式离散分红及生命周期模块；普通期权入口的边界不代表整个仓库范围",
+        "可转债债底与转股溢价、赎回回售条款及对冲回放"
       ],
       "entrypoints": [
         "python -m quant_options.cli preflight/run/verify",
-        "quant-options portfolio"
+        "quant-options portfolio",
+        "quant-options portfolio-replay",
+        "python -m quant_options.convertibles"
       ],
       "contracts": [
         "qdk.derivatives/v1",
         "quant.derivative-artifacts/v1",
-        "quant.options-portfolio/1"
+        "quant.options-portfolio/1",
+        "valuation.csv、clauses.csv 与可选的 hedge_scenario.csv"
       ],
       "data_status": "合成工程验收；真实研究需合约规则、同步标的价格及授权历史",
       "gaps": [
@@ -1182,7 +1281,10 @@
         "src/quant_options/market_extensions/american.py",
         "src/quant_options/market_extensions/american_chain.py",
         "src/quant_options/market_extensions/regt.py",
-        "src/quant_options/market_extensions/lifecycle.py"
+        "src/quant_options/market_extensions/lifecycle.py",
+        "docs/convertibles.md",
+        "src/quant_options/convertibles/replay.py",
+        "examples/institutional/options-replay.json"
       ]
     },
     {
@@ -1193,15 +1295,18 @@
       ],
       "capabilities": [
         "OIS贴现与期限预测双曲线、日历现金流、NPV与有符号PV01",
-        "Hull–White敞口、抵押、单边CVA与离线清算回执资金账本"
+        "Hull–White敞口、抵押、单边CVA与离线清算回执资金账本",
+        "按配置分别核对曲线重定价、净额集敞口和清算事件"
       ],
       "entrypoints": [
-        "python -m quant_swaps.workbench"
+        "python -m quant_swaps.workbench",
+        "quant-swaps-workbench"
       ],
       "contracts": [
         "market/v1",
         "exposure-study/v1",
-        "artifacts.json研究产物清单"
+        "artifacts.json研究产物清单",
+        "quote_repricing.csv、exposure.csv 或含清算事件及抵押账本的 study.json"
       ],
       "data_status": "公开定盘与合成研究；市场校准与真实业务资格分别声明",
       "gaps": [
@@ -1210,7 +1315,9 @@
       ],
       "evidence": [
         "README.md",
-        "src/quant_swaps/workbench.py"
+        "src/quant_swaps/workbench.py",
+        "src/quant_swaps/clearing.py",
+        "src/quant_swaps/exposure.py"
       ]
     },
     {
@@ -1224,7 +1331,8 @@
         "复用原生期货回放的趋势研究",
         "SEC年度ROA与应计变化事件研究",
         "同币种多市场CTA：固定已知风险资本、同合约波动率、整数张数与风险/杠杆/初始保证金约束；共享QExec单账户及同约束长仓基准",
-        "冻结 ML 留出预测经固定仓位政策进入真实 QExec 次期回放；保留基准、费用、现金与成交/结算事件"
+        "冻结 ML 留出预测经固定仓位政策进入真实 QExec 次期回放；保留基准、费用、现金与成交/结算事件",
+        "按结算行情时点与可知时间核对预测回放的现金、成交和基准"
       ],
       "entrypoints": [
         "python -m quant_strategy_adapters.cli",
@@ -1256,7 +1364,8 @@
         "examples/multi_market_demo.py",
         "src/quant_strategy_adapters/forecast.py",
         "examples/forecast_demo.py",
-        "docs/FROZEN_FORECAST.md"
+        "docs/FROZEN_FORECAST.md",
+        "tests/test_forecast.py"
       ]
     },
     {
@@ -1267,14 +1376,20 @@
       ],
       "capabilities": [
         "多品种趋势与波动率控制",
-        "研究趋势、换月与品种风险贡献"
+        "研究趋势、换月与品种风险贡献",
+        "原生期货回放与账本校验",
+        "截面动量、期限结构与跨资产周度风险贡献"
       ],
       "entrypoints": [
         "risk_study.py",
-        "Quant Studio /portfolio"
+        "Quant Studio /portfolio",
+        "study.py",
+        "alpha_study.py",
+        "sleeves.py"
       ],
       "contracts": [
-        "带日期的历史研究结果"
+        "带日期的历史研究结果",
+        "原生回放 comparison.csv 与组合周收益、风险贡献"
       ],
       "data_status": "历史净值已接入，保证金及执行使用模型假设",
       "gaps": [
@@ -1282,7 +1397,11 @@
       ],
       "evidence": [
         "README.md",
-        "risk_study.py"
+        "risk_study.py",
+        "study.py",
+        "alpha_study.py",
+        "sleeves.py",
+        "findings/004-portfolio.md"
       ]
     },
     {
@@ -1293,22 +1412,31 @@
       ],
       "capabilities": [
         "现货与永续合约对冲",
-        "比较资金费、基差与换手成本"
+        "比较资金费、基差与换手成本",
+        "30 天全平重建与净额调整的固定本金损益对照",
+        "四币多空、季度交割与同期限永续对照"
       ],
       "entrypoints": [
         "dynamic_carry.py",
-        "Quant Studio /portfolio"
+        "Quant Studio /portfolio",
+        "study.py",
+        "relative.py",
+        "net_history.py"
       ],
       "contracts": [
-        "带日期的历史研究结果"
+        "带日期的历史研究结果",
+        "对冲策略 daily.csv 与组合使用的历史净值"
       ],
-      "data_status": "BTC 与 ETH 历史研究，未模拟交易所强平",
+      "data_status": "BTC、ETH、SOL、XRP 公开历史样本。季度交割对照使用 BTC 和 ETH。",
       "gaps": [
         "未模拟交易所强平"
       ],
       "evidence": [
         "README.md",
-        "dynamic_carry.py"
+        "dynamic_carry.py",
+        "relative.py",
+        "net_history.py",
+        "findings/004.md"
       ]
     },
     {
@@ -1319,22 +1447,29 @@
       ],
       "capabilities": [
         "标签隔离与滚动分类",
-        "按时间滚动评估指数方向和预测误差"
+        "按时间滚动评估指数方向和预测误差",
+        "个股方向分类、评估与回测；按预测期隔离训练和测试标签"
       ],
       "entrypoints": [
         "st-walkforward",
-        "Quant Studio /portfolio"
+        "Quant Studio /portfolio",
+        "st-train",
+        "st-evaluate",
+        "st-backtest"
       ],
       "contracts": [
-        "带日期的历史研究结果"
+        "带日期的历史研究结果",
+        "train_meta.yaml 与 walkforward_summary.yaml"
       ],
-      "data_status": "指数样本复核，不能代替个股样本外验证",
+      "data_status": "个股与基准数据按代码、起止日期缓存。Studio 的指数预测使用单独的指数收益序列。",
       "gaps": [
         "不能代替个股样本外验证"
       ],
       "evidence": [
         "README.md",
-        "src/stock_trend/purged_cv.py"
+        "src/stock_trend/purged_cv.py",
+        "src/stock_trend/labels.py",
+        "src/stock_trend/data.py"
       ]
     }
   ],
@@ -1367,7 +1502,7 @@
     {
       "from": "quant-factors",
       "to": "a-share-multifactor",
-      "contract": "因子面板与诊断"
+      "contract": "量选导入已安装版本的核心因子函数，按配置确定名称与方向"
     },
     {
       "from": "quant-factors",
@@ -1417,12 +1552,12 @@
     {
       "from": "quant-regime",
       "to": "quant-paper-sim",
-      "contract": "经验证的position_scale"
+      "contract": "regime.path 读取状态快照，按信号日核对时间和仓位系数"
     },
     {
       "from": "quant-regime",
       "to": "quant-portfolio",
-      "contract": "经验证的position_scale"
+      "contract": "通过配置将状态系数填入策略条目的 position_scale"
     },
     {
       "from": "quant-pipeline",
@@ -1602,7 +1737,137 @@
     {
       "from": "sklearn-stock-trend",
       "to": "quant-studio",
-      "contract": "标签隔离与滚动分类 · 历史研究"
+      "contract": "指数预测页通过组合回放脚本使用标签与时间分折函数"
+    },
+    {
+      "from": "quant-regime",
+      "to": "quant-timing",
+      "contract": "regime.combine=cap，历史回测读取 history.csv，最新目标可用带日期的 JSON 快照"
+    },
+    {
+      "from": "quant-timing",
+      "to": "quant-regime",
+      "contract": "configs/hs300.yaml 示例读取 data/public/indices.csv 的 hs300 列"
+    },
+    {
+      "from": "quant-timing",
+      "to": "quant-paper-sim",
+      "contract": "decision.action 为 use 时发布 position_scale.json，由模拟盘按信号日期校验"
+    },
+    {
+      "from": "quant-timing",
+      "to": "quant-portfolio",
+      "contract": "将 portfolio_overlay.yaml 中的 position_scale 填入目标策略配置"
+    },
+    {
+      "from": "quant-factors",
+      "to": "quant-stat-arb",
+      "contract": "us_pair_risk.py 调用 compute_factors 生成动量、波动率与下行偏差"
+    },
+    {
+      "from": "quant-regime",
+      "to": "quant-stat-arb",
+      "contract": "配对风险实验调用 daily_states 读取 SPY 的历史状态"
+    },
+    {
+      "from": "quant-data-kit",
+      "to": "quant-cta",
+      "contract": "study.py 调用 derivatives.load_bundle 读取期货数据包"
+    },
+    {
+      "from": "quant-futures-spread",
+      "to": "quant-cta",
+      "contract": "study.py 调用 qfs_global.study 的配置和预检函数"
+    },
+    {
+      "from": "quant-strategy-adapters",
+      "to": "quant-cta",
+      "contract": "多市场回放复用 portfolio_trend 风险预算"
+    },
+    {
+      "from": "quant-execution",
+      "to": "quant-cta",
+      "contract": "study.py 调用 derivative_replay 回放并核对账本"
+    },
+    {
+      "from": "a-share-multifactor",
+      "to": "quant-cta",
+      "contract": "sleeves.py 从归档 A 股账户读取 nav.csv"
+    },
+    {
+      "from": "quant-crypto-research",
+      "to": "quant-cta",
+      "contract": "sleeves.py 读取净额对冲净值和四币 mom28 序列，使用相邻周五"
+    },
+    {
+      "from": "quant-portfolio",
+      "to": "quant-cta",
+      "contract": "sleeves.py 调用 quant_portfolio.methods 计算组合配置"
+    },
+    {
+      "from": "quant-studio",
+      "to": "quant-portfolio",
+      "contract": "组合页调用 scripts/studio_replay.py，传入选择的任务和输入目录"
+    },
+    {
+      "from": "quant-cta",
+      "to": "quant-portfolio",
+      "contract": "Studio 对照脚本读取 runs/fourth/nav.csv"
+    },
+    {
+      "from": "quant-crypto-research",
+      "to": "quant-portfolio",
+      "contract": "Studio 对照脚本读取 runs/third-final/daily.csv，按固定本金累加基点损益"
+    },
+    {
+      "from": "sklearn-stock-trend",
+      "to": "quant-portfolio",
+      "contract": "Studio 预测回放复用 make_labels 与 PurgedTimeSeriesSplit"
+    },
+    {
+      "from": "quant-studio",
+      "to": "quant-agent",
+      "contract": "项目助手调用独立解释器中的 quant_agent.workbench_assistant"
+    },
+    {
+      "from": "a-share-multifactor",
+      "to": "quant-agent",
+      "contract": "多因子适配器读取已完成的运行及 IC、衰减和回测指标"
+    },
+    {
+      "from": "quant-futures-spread",
+      "to": "quant-agent",
+      "contract": "价差适配器读取 v2 指标或 performance/summary.csv"
+    },
+    {
+      "from": "quant-agent",
+      "to": "quant-lab",
+      "contract": "扫描父目录下含 review_manifest.json 的复盘记录"
+    },
+    {
+      "from": "quant-paper-sim",
+      "to": "quant-risk-monitor",
+      "contract": "每日模拟使用 holdings.csv 与 nav.csv 计算持仓和跨日风险"
+    },
+    {
+      "from": "quant-pipeline",
+      "to": "quant-regime",
+      "contract": "daily_paper.yaml 调用命令生成模拟信号日的市场状态"
+    },
+    {
+      "from": "quant-pipeline",
+      "to": "quant-paper-sim",
+      "contract": "daily_paper.yaml 调用命令按信号和状态执行账户步进"
+    },
+    {
+      "from": "quant-pipeline",
+      "to": "quant-risk-monitor",
+      "contract": "daily_paper.yaml 调用命令生成 alerts.json 并保留首日预热状态"
+    },
+    {
+      "from": "quant-pipeline",
+      "to": "quant-lab",
+      "contract": "daily_paper.yaml 调用命令扫描研究运行并导出实验看板"
     }
   ]
 }
