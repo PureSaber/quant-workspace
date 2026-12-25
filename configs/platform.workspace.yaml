@@ -1,4 +1,4 @@
-# Current 26-repository development/maintenance scope. Not an M8 release manifest.
+# Current 29-repository development/maintenance scope. Not an M8 release manifest.
 root: ../..
 projects:
   a-share-multifactor: {repo: a-share-multifactor, outputs: outputs}
@@ -27,3 +27,6 @@ projects:
   quant-workspace: {repo: quant-workspace}
   quant-swaps: {repo: quant-swaps}
   quant-strategy-adapters: {repo: quant-strategy-adapters}
+  quant-cta: {repo: quant-cta}
+  quant-crypto-research: {repo: quant-crypto-research}
+  sklearn-stock-trend: {repo: sklearn-stock-trend}

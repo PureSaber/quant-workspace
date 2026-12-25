@@ -1,7 +1,7 @@
 {
   "schema_version": "quant.capabilities/v1",
-  "as_of": "2026-10-19",
-  "scope": "26个维护仓库的功能声明；本次针对风险模型、组合约束与Agent控制更新；源码、安装、组合验收和运行状态独立核验；历史发行不认证当前主线",
+  "as_of": "2026-12-25",
+  "scope": "29 个维护仓库的能力登记，包含独立策略研究。历史发行范围单独保留。",
   "release_scopes": {
     "m8_runtime": {
       "status": "M8_SOFTWARE_RELEASE_COMPLETE / MARKET_DATA_GA_BLOCKED",
@@ -1258,6 +1258,84 @@
         "examples/forecast_demo.py",
         "docs/FROZEN_FORECAST.md"
       ]
+    },
+    {
+      "id": "quant-cta",
+      "layer": "research",
+      "assets": [
+        "期货"
+      ],
+      "capabilities": [
+        "多品种趋势与波动率控制",
+        "研究趋势、换月与品种风险贡献"
+      ],
+      "entrypoints": [
+        "risk_study.py",
+        "Quant Studio /portfolio"
+      ],
+      "contracts": [
+        "带日期的历史研究结果"
+      ],
+      "data_status": "历史净值已接入，保证金及执行使用模型假设",
+      "gaps": [
+        "保证金及执行使用模型假设"
+      ],
+      "evidence": [
+        "README.md",
+        "risk_study.py"
+      ]
+    },
+    {
+      "id": "quant-crypto-research",
+      "layer": "research",
+      "assets": [
+        "加密资产"
+      ],
+      "capabilities": [
+        "现货与永续合约对冲",
+        "比较资金费、基差与换手成本"
+      ],
+      "entrypoints": [
+        "dynamic_carry.py",
+        "Quant Studio /portfolio"
+      ],
+      "contracts": [
+        "带日期的历史研究结果"
+      ],
+      "data_status": "BTC 与 ETH 历史研究，未模拟交易所强平",
+      "gaps": [
+        "未模拟交易所强平"
+      ],
+      "evidence": [
+        "README.md",
+        "dynamic_carry.py"
+      ]
+    },
+    {
+      "id": "sklearn-stock-trend",
+      "layer": "research",
+      "assets": [
+        "股票"
+      ],
+      "capabilities": [
+        "标签隔离与滚动分类",
+        "按时间滚动评估指数方向和预测误差"
+      ],
+      "entrypoints": [
+        "st-walkforward",
+        "Quant Studio /portfolio"
+      ],
+      "contracts": [
+        "带日期的历史研究结果"
+      ],
+      "data_status": "指数样本复核，不能代替个股样本外验证",
+      "gaps": [
+        "不能代替个股样本外验证"
+      ],
+      "evidence": [
+        "README.md",
+        "src/stock_trend/purged_cv.py"
+      ]
     }
   ],
   "relationships": [
@@ -1510,6 +1588,21 @@
       "from": "quant-lab",
       "to": "quant-portfolio",
       "contract": "quant.measurement/v1 唯一观测网格及政策哈希校验"
+    },
+    {
+      "from": "quant-cta",
+      "to": "quant-studio",
+      "contract": "多品种趋势与波动率控制 · 历史研究"
+    },
+    {
+      "from": "quant-crypto-research",
+      "to": "quant-studio",
+      "contract": "现货与永续合约对冲 · 历史研究"
+    },
+    {
+      "from": "sklearn-stock-trend",
+      "to": "quant-studio",
+      "contract": "标签隔离与滚动分类 · 历史研究"
     }
   ]
 }
