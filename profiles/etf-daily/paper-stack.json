@@ -1,0 +1,10 @@
+{
+  "schema": "quant.paper-stack/v1",
+  "repositories": {
+    "quant-data-kit": "8f258f11be8e4d8edddcd41b79b817bd6c925970",
+    "quant-execution": "15e4e5c9dbaf2fe9b438732b2e94db295d5ea58c",
+    "quant-paper-sim": "9d83b313600f14363f33b7881d746f743e4684fd",
+    "quant-regime": "3cb1ea27182e0f03ddcf62d1c585ee01f2357615"
+  },
+  "requirements_sha256": "da142b4832062f6c7ba855f40f8ebf04472ab746b265fed1c2c8e0bd98a3ef69"
+}
