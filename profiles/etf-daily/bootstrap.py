@@ -31,6 +31,50 @@ MODULES = {
 }
 
 
+PAPER_MODULES = {
+    name: name.replace("-", "_")
+    for name in ("quant-data-kit", "quant-execution", "quant-paper-sim", "quant-regime")
+}
+
+
+def check_runtime(repositories, lock):
+    """Resolve installed runtime edges only, keeping development extras separate."""
+    from graphlib import TopologicalSorter
+
+    from packaging.requirements import Requirement
+    from packaging.utils import canonicalize_name
+
+    graph = {}
+    for name in repositories:
+        deps = set()
+        for line in importlib.metadata.requires(name) or []:
+            req = Requirement(line)
+            if req.marker and not req.marker.evaluate({"extra": ""}):
+                continue
+            target = canonicalize_name(req.name)
+            if target.startswith("quant-") or target == "a-share-multifactor":
+                if target not in repositories:
+                    raise ValueError(f"{name}: unpinned runtime dependency {target}")
+                deps.add(target)
+        graph[name] = deps
+    tuple(TopologicalSorter(graph).static_order())
+
+    for line in lock.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        req = Requirement(line)
+        if req.marker and not req.marker.evaluate():
+            continue
+        dist = importlib.metadata.distribution(req.name)
+        if req.url:
+            source = json.loads(dist.read_text("direct_url.json") or "{}")
+            digest = source.get("archive_info", {}).get("hashes", {}).get("sha256")
+            if not digest or not req.url.endswith("#sha256=" + digest):
+                raise ValueError(f"{req.name}: installed archive differs from lock")
+        elif not req.specifier.contains(dist.version):
+            raise ValueError(f"{req.name}: installed version differs from lock")
+
+
 def call(*args):
     env = {k: v for k, v in os.environ.items() if k not in {"PYTHONPATH", "PYTHONHOME"}}
     subprocess.run(
@@ -44,9 +88,9 @@ def call(*args):
     )
 
 
-def installed_identity(stack):
+def installed_identity(stack, modules=MODULES):
     result = {}
-    for name, module in MODULES.items():
+    for name, module in modules.items():
         entry = Path(importlib.import_module(module).__file__).resolve()
         distribution = importlib.metadata.distribution(name)
         source = json.loads(distribution.read_text("direct_url.json") or "{}")
@@ -76,7 +120,7 @@ def installed_identity(stack):
             "tree_sha256": tree.hexdigest(),
         }
     return {
-        "schema": "quant.etf-installed-stack/v1",
+        "schema": stack["schema"].replace("-stack/", "-installed-stack/"),
         "python": sys.executable,
         "repositories": result,
     }
@@ -87,17 +131,22 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--source-root", type=Path)
     parser.add_argument("--verify-installed", action="store_true")
+    parser.add_argument("--paper", action="store_true", help="Separate legacy paper CLI runtime")
     args = parser.parse_args()
-    stack = json.loads((PROFILE / "stack.json").read_text(encoding="utf-8"))
-    lock = PROFILE / "requirements.lock"
-    if stack["schema"] != "quant.etf-stack/v1" or set(stack["repositories"]) != set(MODULES):
-        raise ValueError("Incomplete ETF source profile")
+    modules = PAPER_MODULES if args.paper else MODULES
+    schema = "quant.paper-stack/v1" if args.paper else "quant.etf-stack/v1"
+    manifest = "paper-stack.json" if args.paper else "stack.json"
+    stack = json.loads((PROFILE / manifest).read_text(encoding="utf-8"))
+    lock = PROFILE / ("paper.lock" if args.paper else "requirements.lock")
+    if stack["schema"] != schema or set(stack["repositories"]) != set(modules):
+        raise ValueError("Incomplete source profile")
     if any(not re.fullmatch("[a-f0-9]{40}", v) for v in stack["repositories"].values()):
         raise ValueError("All source references must be full commits")
     if hashlib.sha256(lock.read_bytes()).hexdigest() != stack["requirements_sha256"]:
         raise ValueError("Dependency lock changed")
     if args.verify_installed:
-        actual = installed_identity(stack)
+        check_runtime(stack["repositories"], lock)
+        actual = installed_identity(stack, modules)
         receipt = args.root / "installed-stack.json"
         if receipt.exists() and json.loads(receipt.read_text(encoding="utf-8")) != actual:
             raise ValueError("Installed package tree differs from installation receipt")
@@ -115,6 +164,12 @@ def main():
     for name, commit in stack["repositories"].items():
         if args.source_root:
             source = (args.source_root / name).resolve()
+            shallow = subprocess.check_output(
+                ["git", "-C", str(source), "rev-parse", "--is-shallow-repository"],
+                text=True,
+            ).strip()
+            if shallow != "false":
+                raise ValueError(f"{name}: use a full source clone for local pip installation")
             actual = subprocess.check_output(
                 ["git", "-C", str(source), "rev-parse", commit + "^{commit}"],
                 text=True,
@@ -143,6 +198,7 @@ def main():
             "--root",
             str(root),
             "--verify-installed",
+            *(["--paper"] if args.paper else []),
         ],
         text=True,
         encoding="utf-8",

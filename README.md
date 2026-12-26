@@ -8,7 +8,7 @@ Central path resolver, immutable `StackManifest 1.0.0` producer, and strict `M7C
 
 ## 当前平台范围
 
-日常开发和维护使用[26仓配置](configs/platform.workspace.yaml)。历史桌面配置保留旧项目；M8不可变发行仍使用原来的14仓配置。两者不能互换，当前HEAD也不会因仓库属于发行清单而自动获得认证。
+日常开发和维护使用[29仓配置](configs/platform.workspace.yaml)。历史桌面配置保留旧项目；M8不可变发行仍使用原来的14仓配置。两者不能互换，当前HEAD也不会因仓库属于发行清单而自动获得认证。
 
 ```sh
 quant-workspace capabilities
@@ -16,7 +16,7 @@ quant-workspace --config configs/platform.workspace.yaml capabilities --inventor
 quant-workspace --config configs/platform.workspace.yaml show
 ```
 
-[机器可读能力清单](src/quant_workspace/capabilities.json)列出每仓资产、功能、入口、产物契约、数据状态、缺口和关系。`capabilities`不依赖本机仓库，可供界面展示；声明带有`as_of`日期，实际能力变化时必须同步更新证据。
+[机器可读能力清单](src/quant_workspace/capabilities.json)列出每仓资产、功能、入口、产物、数据状态和证据。用 `capabilities` 查询跨仓传递的文件、函数或命令。准备运行环境时，查[跨仓调用与安装依赖](docs/RESEARCH_LINKS.md)中的直接依赖与可选安装组。更新研究入口时同步核对 `as_of` 和证据路径。
 
 `--inventory`仅检查本地独立Git检出、精确HEAD、脏状态及证据文件存在性，不导入或执行仓库代码。缺仓、无提交、证据缺失或目录越界会返回非零状态；脏状态单列，不冒充源码缺失。结果始终明确`runtime_verified=false`、`integration_verified=false`、`market_data_certified=false`和`release_verified=false`。运行环境、真实数据、跨仓产物和历史发布需要各自的实际验收。
 
@@ -46,7 +46,7 @@ Studio 的模板执行使用各自解释器。环境交付页另读 `QUANT_STUDI
 
 ### 兼容示例
 
-下列命令使用 `default.workspace.yaml` 的旧范围和示例根目录；首次运行前请覆盖根路径。`desktop.workspace.yaml` 保留历史桌面布局。两者均不用于盘点当前 26 仓。
+下列命令使用 `default.workspace.yaml` 的旧范围和示例根目录；首次运行前请覆盖根路径。`desktop.workspace.yaml` 保留历史桌面布局。两者均不用于盘点当前 29 仓。
 
 ```bash
 quant-workspace --config configs/default.workspace.yaml show

@@ -51,7 +51,10 @@ def test_development_and_release_scopes_match_their_own_configs():
     release = load_workspace(root / "configs/v2.release.workspace.yaml")
     assert {p["id"] for p in catalog["projects"]} == set(development.projects)
     assert set(catalog["release_scopes"]["m8_runtime"]["projects"]) == set(release.projects)
-    assert len(development.projects) == 26
+    assert len(development.projects) == 29
+    assert {"quant-cta", "quant-crypto-research", "sklearn-stock-trend"} <= set(
+        development.projects
+    )
     assert len(release.projects) == 14
     assert "quant-studio" not in release.projects
     assert "quant-us-equity" in development.projects
@@ -104,10 +107,28 @@ def test_invalid_catalog_cannot_drive_inventory(change):
 def test_capabilities_cli_is_available_without_a_workspace_config(capsys):
     assert main(["capabilities"]) == 0
     result = json.loads(capsys.readouterr().out)
-    assert len(result["projects"]) == 26
+    assert len(result["projects"]) == 29
 
 
-def test_inventory_cli_exits_nonzero_when_sources_are_missing(tmp_path, capsys):
+def test_research_links_cover_state_selection_and_portfolio_workflows():
+    catalog = load_capabilities()
+    edges = {(link["from"], link["to"]) for link in catalog["relationships"]}
+    assert len(edges) == len(catalog["relationships"])
+    assert {
+        ("quant-factors", "a-share-multifactor"),
+        ("quant-regime", "quant-timing"),
+        ("quant-timing", "quant-paper-sim"),
+        ("quant-paper-sim", "quant-risk-monitor"),
+        ("quant-crypto-research", "quant-cta"),
+        ("quant-portfolio", "quant-cta"),
+        ("quant-studio", "quant-portfolio"),
+        ("quant-futures-spread", "quant-agent"),
+        ("quant-agent", "quant-lab"),
+    } <= edges
+
+
+def test_inventory_cli_exits_nonzero_when_sources_are_missing(tmp_path, capsys, monkeypatch):
+    monkeypatch.delenv("QUANT_WORKSPACE_ROOT", raising=False)
     config = tmp_path / "workspace.yaml"
     config.write_text("root: .\nprojects: {}\n", encoding="utf-8")
     assert main(["--config", str(config), "capabilities", "--inventory"]) == 2

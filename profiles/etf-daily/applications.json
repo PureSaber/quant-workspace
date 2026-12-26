@@ -1,0 +1,10 @@
+{
+  "research": {
+    "quant-agent": "7a95fefb46a375742ee57210b6966af62ce3f343"
+  },
+  "legacy": {
+    "quant-crypto-basis": "e81c9e414c2494f7b38b89898bf460d755500485",
+    "quant-futures-spread": "712331285b19695604c33b5d236db9dd9eabef7a",
+    "quant-lab": "27489d270e132adbec1bced93eb2ae84ad5e1a9b"
+  }
+}

@@ -2,6 +2,7 @@ import base64
 import importlib.util
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -18,12 +19,15 @@ def test_private_read_secret_only_reaches_git_fetch(tmp_path, monkeypatch, token
     here.mkdir(parents=True)
     (here / "sources.lock.json").write_text(json.dumps({"quant-options": "a" * 40}))
     monkeypatch.setattr(module, "__file__", str(here / "ci.py"))
-    monkeypatch.setenv("QUANT_RESEARCH_READ_TOKEN", token)
-    monkeypatch.setenv("GIT_CONFIG_COUNT", "1")
-    monkeypatch.setenv("GIT_CONFIG_KEY_0", "core.longpaths")
-    monkeypatch.setenv("GIT_CONFIG_VALUE_0", "true")
-    monkeypatch.delenv("GIT_CONFIG_KEY_1", raising=False)
-    monkeypatch.delenv("GIT_CONFIG_VALUE_1", raising=False)
+    # Replacing an inherited empty Git variable can unset it in Windows child processes.
+    # Give the fake fetch its own environment, independent of host credential helpers.
+    environment = {
+        "QUANT_RESEARCH_READ_TOKEN": token,
+        "GIT_CONFIG_COUNT": "1",
+        "GIT_CONFIG_KEY_0": "core.longpaths",
+        "GIT_CONFIG_VALUE_0": "true",
+    }
+    monkeypatch.setattr(module, "os", SimpleNamespace(environ=environment))
     calls = []
 
     def run(argv, **kwargs):
