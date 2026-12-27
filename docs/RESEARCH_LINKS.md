@@ -1,6 +1,6 @@
 # 跨仓调用与安装依赖
 
-2026-12-25 · [日常平台清单](../configs/platform.workspace.yaml) · [能力与研究关系](../src/quant_workspace/capabilities.json) · [投研流程与结果核对](https://github.com/PureSaber/quant-research-notes/blob/main/repos.md)
+2026-12-28 · [日常平台清单](../configs/platform.workspace.yaml) · [能力与研究关系](../src/quant_workspace/capabilities.json) · [投研流程与结果核对](https://github.com/PureSaber/quant-research-notes/blob/main/repos.md)
 
 ## 先按任务查输入
 
@@ -9,6 +9,7 @@
 | 任务 | 联系方式 | 核对位置 |
 |---|---|---|
 | 多因子选股 | 量选导入 `quant-factors` 的核心函数，按本仓配置定方向、合成分数、回放交易 | 在量选环境运行 `python -m quant_factors.cli list --json`，再看账户的 `standard/v2/` |
+| 独立历史回放 | `quant-strategy-adapters` 的研究脚本复用数据快照、选股、组合与成交工具，按场景单独准备环境 | 从仓内 `research/README.md` 选择入口。先核对信号可见时间和成本，再对照基准净值。日常模拟任务仍走原流程。 |
 | 市场状态与择时 | `quant-regime` 导出历史或快照，`quant-timing` 用 `regime.combine=cap` 限制仓位 | 历史看 `position_history.csv`，最新目标看 `decision.json`。模拟盘按信号日核对已发布仓位的日期 |
 | 组合研究 | `quant-cta/sleeves.py` 对齐 A 股、期货和加密策略净值，调用 `quant-portfolio` 配权 | 比较相邻周五的有效样本、权重与风险贡献 |
 | Studio 组合页 | Studio 调用 `quant-portfolio/scripts/studio_replay.py`，按任务读取 CTA、加密研究文件或复用 `stock_trend` 的标签和分折函数 | [组合输入与配置](https://github.com/PureSaber/quant-portfolio/blob/main/docs/STUDIO_REPLAY.md) |

@@ -1,6 +1,6 @@
 {
   "schema_version": "quant.capabilities/v1",
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-28",
   "scope": "29 个维护仓库的能力登记，包含独立策略研究。历史发行范围单独保留。",
   "release_scopes": {
     "m8_runtime": {
@@ -1325,19 +1325,25 @@
       "layer": "research",
       "assets": [
         "期货趋势",
-        "美股年度财报事件"
+        "美股年度财报事件",
+        "A 股选股",
+        "ETF 轮动",
+        "跨市场组合"
       ],
       "capabilities": [
         "复用原生期货回放的趋势研究",
         "SEC年度ROA与应计变化事件研究",
         "同币种多市场CTA：固定已知风险资本、同合约波动率、整数张数与风险/杠杆/初始保证金约束；共享QExec单账户及同约束长仓基准",
         "冻结 ML 留出预测经固定仓位政策进入真实 QExec 次期回放；保留基准、费用、现金与成交/结算事件",
-        "按结算行情时点与可知时间核对预测回放的现金、成交和基准"
+        "按结算行情时点与可知时间核对预测回放的现金、成交和基准",
+        "用同一组历史输入比较选股规则，核对信号时点、交易成本与逐日净值",
+        "对照 ETF 轮动信号及跨市场组合，分别检查缺失行情、换手和风险约束"
       ],
       "entrypoints": [
         "python -m quant_strategy_adapters.cli",
         "strategy-adapters portfolio-trend --bundle BUNDLE --config CONFIG --preflight/--out",
-        "strategy-adapters freeze-forecast-policy/forecast-replay"
+        "strategy-adapters freeze-forecast-policy/forecast-replay",
+        "research/README.md"
       ],
       "contracts": [
         "上游QDK/QExec原生契约；适配器独立研究报告",
@@ -1347,13 +1353,14 @@
         "quant.continuous-events/v1",
         "quant.measurement/v1"
       ],
-      "data_status": "合成与公开回顾样本分别声明；不继承历史M8认证",
+      "data_status": "合成与公开回顾样本分别声明；不继承历史M8认证。独立回放需要另备本地输入。",
       "gaps": [
         "季度超预期、8-K解释和并购研究不在年度事件接口内",
         "具体安装组合和源码身份必须单独核验",
         "固定风险资本，不再投资已实现盈亏；不隐式换汇；下期开盘跳空可能改变决策时名义与保证金比例",
         "预测适配仅单币种单期货多头/空仓和固定初始资本；批量留出不证明政策事前登记或独立前向可交易性",
-        "向连续账户映射实际模拟成交/结算；固定每张保证金与比例保证金不同，不能推断资金约束等价"
+        "向连续账户映射实际模拟成交/结算；固定每张保证金与比例保证金不同，不能推断资金约束等价",
+        "历史回放不证明前向有效性。研究目录不接管模拟账户或定时任务。"
       ],
       "evidence": [
         "README.md",
@@ -1365,7 +1372,8 @@
         "src/quant_strategy_adapters/forecast.py",
         "examples/forecast_demo.py",
         "docs/FROZEN_FORECAST.md",
-        "tests/test_forecast.py"
+        "tests/test_forecast.py",
+        "research/README.md"
       ]
     },
     {
@@ -1717,7 +1725,7 @@
     {
       "from": "quant-lab",
       "to": "quant-strategy-adapters",
-      "contract": "quant.measurement/v1 真实产物口径校验"
+      "contract": "quant.measurement/v1 真实产物口径校验。历史模型研究通过试验登记接口记录每次运行。"
     },
     {
       "from": "quant-lab",
@@ -1868,6 +1876,36 @@
       "from": "quant-pipeline",
       "to": "quant-lab",
       "contract": "daily_paper.yaml 调用命令扫描研究运行并导出实验看板"
+    },
+    {
+      "from": "a-share-multifactor",
+      "to": "quant-strategy-adapters",
+      "contract": "选股回放复用评分、整手成交与费用计算"
+    },
+    {
+      "from": "quant-data-kit",
+      "to": "quant-strategy-adapters",
+      "contract": "跨市场研究核对本地目录与行情快照"
+    },
+    {
+      "from": "quant-factors",
+      "to": "quant-strategy-adapters",
+      "contract": "选股研究复用基本面特征计算"
+    },
+    {
+      "from": "quant-portfolio",
+      "to": "quant-strategy-adapters",
+      "contract": "组合风险对照复用协方差估计"
+    },
+    {
+      "from": "quant-studio",
+      "to": "quant-strategy-adapters",
+      "contract": "研究脚本复用本地研究模板与报告渲染接口"
+    },
+    {
+      "from": "quant-execution",
+      "to": "quant-strategy-adapters",
+      "contract": "期货研究复用成交、逐日结算与回放校验"
     }
   ]
 }
