@@ -19,7 +19,7 @@
 
 需要 Python 3.12 和相邻八个仓库：quant-data-kit、quant-execution、quant-lab、quant-factors、
 quant-us-equity、quant-options、quant-workspace、quant-studio。
-`requirements.lock` 固定外部依赖；仓库源码版本见本次交付的 `integration-ready.json`。
+[`requirements.lock`](requirements.lock) 固定外部依赖，跨仓验收使用的源码提交见 [`sources.lock.json`](sources.lock.json)。
 这个专用环境使用整组源码，不把各仓库旧发行锁视为包含新增功能。
 
 ```powershell
@@ -104,9 +104,10 @@ timeline 的 borrow 记录包含 available_at、expires_at、units、source；se
 
 没有真实输入时仍可运行合成验收，但不能标为真实市场验收或实盘可交易。
 
-## 私有仓库持续集成授权
+## 跨仓验收记录
 
-本机已用当前仓库访问权限完整执行安装包验收。GitHub 的跨仓库验收涉及私有的
-quant-us-equity 等仓库；工作区当前没有跨仓库读取 secret。
-要启用远端这项验收，由仓库所有者配置 `QUANT_RESEARCH_READ_TOKEN`，只授予锁文件中所需私有仓库的 Contents read。
-未配置时 workflow 明确记录 BLOCKED 并跳过跨仓库运行，不报告其通过；各仓库自己的 CI 继续独立执行。
+2026 年 12 月 26 日，[主分支验收](https://github.com/PureSaber/quant-workspace/actions/runs/51880183434)在 Windows 和 Ubuntu 上通过。
+[验收脚本](ci.py) 按 [源码清单](sources.lock.json) 安装依赖，运行回归测试，再用合成数据验证做市、并购事件和期权组合三个 Studio 流程。
+该结果仅适用于这组版本和合成输入。真实行情、成交质量和策略表现需用相应的市场数据验证。
+
+[工作流](../../.github/workflows/institutional-research.yml) 通过 `QUANT_RESEARCH_READ_TOKEN` 读取清单中的私有仓库，只需授予相关仓库的 Contents read 权限。凭据不可用时，访问检查失败，跨仓验收跳过。
