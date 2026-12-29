@@ -18,6 +18,8 @@ from quant_workspace.delivery import (
 from quant_workspace.loader import load_workspace
 from quant_workspace.m7_certification import load_m7_certification, validate_m7_certification
 from quant_workspace.platform_status import platform_status, render_status
+from quant_workspace.runtime_inventory import inventory
+from quant_workspace.runtime_plan import plan
 from quant_workspace.runtime_readiness import (
     bootstrap,
     check_runtime,
@@ -110,6 +112,27 @@ def cmd_platform_status(args: argparse.Namespace) -> int:
             print(output)
         return 2 if report["status"] == "attention_required" else 0
     except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError) as exc:
+        print(json.dumps({"status": "blocked", "error": str(exc)}, ensure_ascii=False))
+        return 2
+
+
+def cmd_runtime_audit(args: argparse.Namespace) -> int:
+    try:
+        if args.command == "runtime-inventory":
+            report = inventory(Path(args.registry))
+        else:
+            workspace = load_workspace(Path(args.config), root_override=args.root or None)
+            report = plan(workspace, Path(args.policy), Path(args.runtime_root))
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 2 if report.get("status") == "review" else 0
+    except (
+        KeyError,
+        OSError,
+        TypeError,
+        ValueError,
+        yaml.YAMLError,
+        subprocess.SubprocessError,
+    ) as exc:
         print(json.dumps({"status": "blocked", "error": str(exc)}, ensure_ascii=False))
         return 2
 
@@ -292,6 +315,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     status.set_defaults(func=cmd_platform_status)
 
+    audit = sub.add_parser("runtime-inventory", help="Inspect local environments and callers")
+    audit.add_argument("--registry", required=True)
+    audit.set_defaults(func=cmd_runtime_audit)
+    planning = sub.add_parser(
+        "runtime-plan", help="Compare project locks without activating environments"
+    )
+    planning.add_argument("--policy", required=True)
+    planning.add_argument("--runtime-root", required=True)
+    planning.set_defaults(func=cmd_runtime_audit)
     runtime = sub.add_parser("runtime-profile", help="Pin selected clean checkouts and lock bytes")
     runtime.add_argument("--projects", nargs="+", required=True)
     runtime.add_argument("--python-spec", default=">=3.12,<3.13")

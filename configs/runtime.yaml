@@ -1,0 +1,39 @@
+schema: quant.runtime-policy/v1
+# Development destinations only. Live deployment bindings stay independent.
+python: ">=3.12,<3.13"
+groups:
+  research:
+    - a-share-multifactor
+    - quant-agent
+    - quant-crypto-basis
+    - quant-data-kit
+    - quant-execution
+    - quant-factors
+    - quant-fund
+    - quant-hk-equity
+    - quant-lab
+    - quant-portfolio
+    - quant-report-hub
+    - quant-stat-arb
+    - quant-timing
+    - quant-us-equity
+    - quant-workspace
+  production:
+    - quant-studio
+    - quant-pipeline
+    - quant-regime
+    - quant-risk-monitor
+    - quant-paper-sim
+  specialized:
+    - quant-cta
+    - quant-crypto-research
+    - quant-options
+    - quant-futures-spread
+    - quant-swaps
+    - quant-strategy-adapters
+    - sklearn-stock-trend
+  records:
+    - quant-infra-workspace
+    - quant-research-notes
+locks:
+  quant-strategy-adapters: requirements-runtime.lock
