@@ -1,0 +1,4 @@
+schema: quant.dependency-policy/v1
+# Compare lock contents only within a development group. Never share live targets.
+review_groups: [research, specialized]
+key_packages: [numpy, pandas, scipy, scikit-learn, pyarrow, duckdb, statsmodels]
