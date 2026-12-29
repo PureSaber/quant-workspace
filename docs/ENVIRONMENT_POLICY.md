@@ -55,3 +55,21 @@ quant-workspace runtime-inventory --registry $env:QUANT_RUNTIME_REGISTRY
 ## 变更与测试
 
 新增平台仓库时同步修改分组和必要的锁文件映射。新增本机调用方时更新本机登记表，不提交绝对路径。运行 `python -m pytest -q tests/test_runtime_audit.py tests/test_runtime_readiness.py tests/test_capabilities.py tests/test_loader.py`。本阶段两个命令仅提供盘点和规划，安装、实际迁移、自动清理均不在其执行范围。
+
+## 从共享缓存离线重建候选环境
+
+[runtime_cache.py](../tools/runtime_cache.py) 使用标准库启动，独立于仓库内的 bootstrap-env。使用具备相同版本、实现和架构的 Python，在工作树根目录执行。先从可信交付记录核对清单本身的摘要。使用本机维护的物理根目录和清单路径。
+
+```powershell
+python -I -B tools/runtime_cache.py plan --root $env:QUANT_RUNTIME_ROOT --manifest $manifest
+python -I -B tools/runtime_cache.py create --root $env:QUANT_RUNTIME_ROOT --manifest $manifest --trial check-01
+python -I -B tools/runtime_cache.py verify --root $env:QUANT_RUNTIME_ROOT --manifest $manifest --trial check-01
+```
+
+- `plan` 在写入前检查平台、Python 精确版本、uv 二进制和所有 wheel 的 SHA-256。未指定 `--trial` 时使用清单的候选路径，指定后使用 experiments 下的独立目录。先建好所选分组的父目录。
+- `create` 只对新目录操作。工具使用已安装的 Python 和固定 uv，禁用索引、联网下载、隐式依赖解析和持久解包缓存。环境使用独立文件。缓存以完整哈希分目录，允许同名同版本、不同源码提交的 wheel 共存。失败目录留作排查，重新演练时用新名称。
+- `verify` 和建成后的自动检查均对照直接安装的全部包名和版本、解释器、平台及依赖关系。标有 source 的自研 wheel 另核对包目录内的 Python 和原生代码文件。数据文件、运行时覆盖和实际业务输出需在应用侧验收。工具不切换工作台、调度入口或账户。
+
+本机清单的 schema 为 `quant.wheel-set/v1`。字段包括 profile（research、production 或 specialized 下的单个目录名）、implementation、python、platform、uv（version 和 sha256）、wheels。每个 wheel 记录 name、version、file、size、sha256。自研包还应记录 source 的完整提交号，外部包记录原始来源。保留项目主锁摘要及验证回执。存储布局为 `cache/wheels/<sha256>/<file>` 和 `tools/uv-<version>/uv.exe`（Windows）。迁移机器时同时核对基础解释器，单独复制虚拟环境无法保证重建。
+
+回归命令为 `python -m pytest -q tests/test_runtime_cache.py tests/test_runtime_audit.py`。候选通过回放后，在迁移阶段按部署流程更新服务映射。
