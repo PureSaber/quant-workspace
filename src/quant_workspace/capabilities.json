@@ -1,6 +1,6 @@
 {
   "schema_version": "quant.capabilities/v1",
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "scope": "29 个维护仓库的能力登记，包含独立策略研究。历史发行范围单独保留。",
   "release_scopes": {
     "m8_runtime": {
@@ -1041,7 +1041,8 @@
         "平台状态页：当前进程身份、启动源码和磁盘漂移，以及最近一次工作区检查结果",
         "Notebook 可显式选择研究隔离政策，收集执行证据并显示不支持环境的拒绝原因",
         "ETF中文今日状态、独立数据与账户日期、只读核验及15分钟有效的恢复预览确认",
-        "组合与预测页面调用独立回放脚本，展示周度结果与策略对照"
+        "组合与预测页面调用独立回放脚本，展示周度结果与策略对照",
+        "从本地快照查看选股组合、因子、市场状态、股票池、历史名单和独立模拟观察"
       ],
       "entrypoints": [
         "python -m quant_studio serve/check",
@@ -1049,7 +1050,8 @@
         "/durable-research",
         "/projects/{id}/evidence",
         "/today",
-        "/portfolio"
+        "/portfolio",
+        "/selection"
       ],
       "contracts": [
         "模板请求",
@@ -1106,7 +1108,10 @@
         "docs/etf-operations.md",
         "tests/test_etf_operations_web.py",
         "src/quant_studio/combination.py",
-        "src/quant_studio/project_assistant.py"
+        "src/quant_studio/project_assistant.py",
+        "src/quant_studio/selection.py",
+        "src/quant_studio/assets/selection.html",
+        "tests/test_selection.py"
       ]
     },
     {
@@ -1337,13 +1342,15 @@
         "冻结 ML 留出预测经固定仓位政策进入真实 QExec 次期回放；保留基准、费用、现金与成交/结算事件",
         "按结算行情时点与可知时间核对预测回放的现金、成交和基准",
         "用同一组历史输入比较选股规则，核对信号时点、交易成本与逐日净值",
-        "对照 ETF 轮动信号及跨市场组合，分别检查缺失行情、换手和风险约束"
+        "对照 ETF 轮动信号及跨市场组合，分别检查缺失行情、换手和风险约束",
+        "检验因子、对照仓位与权重、跨股票池回放，按收盘快照独立跟踪模拟组合"
       ],
       "entrypoints": [
         "python -m quant_strategy_adapters.cli",
         "strategy-adapters portfolio-trend --bundle BUNDLE --config CONFIG --preflight/--out",
         "strategy-adapters freeze-forecast-policy/forecast-replay",
-        "research/README.md"
+        "research/README.md",
+        "research/stock_selection/README.md"
       ],
       "contracts": [
         "上游QDK/QExec原生契约；适配器独立研究报告",
@@ -1373,7 +1380,12 @@
         "examples/forecast_demo.py",
         "docs/FROZEN_FORECAST.md",
         "tests/test_forecast.py",
-        "research/README.md"
+        "research/README.md",
+        "research/stock_selection/study.py",
+        "research/stock_selection/expanded_replay.py",
+        "research/stock_selection/observe.py",
+        "research/stock_selection/publication.py",
+        "research/stock_selection/test_selection_study.py"
       ]
     },
     {
@@ -1900,12 +1912,22 @@
     {
       "from": "quant-studio",
       "to": "quant-strategy-adapters",
-      "contract": "研究脚本复用本地研究模板与报告渲染接口"
+      "contract": "研究脚本复用本地研究模板，Studio 通过 selection-1 快照展示选股回放与模拟观察"
     },
     {
       "from": "quant-execution",
       "to": "quant-strategy-adapters",
       "contract": "期货研究复用成交、逐日结算与回放校验"
+    },
+    {
+      "from": "quant-regime",
+      "to": "quant-strategy-adapters",
+      "contract": "选股回放核对调仓前的市场状态"
+    },
+    {
+      "from": "quant-timing",
+      "to": "quant-strategy-adapters",
+      "contract": "选股回放使用每日仓位系数与市场状态"
     }
   ]
 }

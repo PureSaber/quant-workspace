@@ -117,6 +117,8 @@ def test_research_links_cover_state_selection_and_portfolio_workflows():
     assert {
         ("quant-factors", "a-share-multifactor"),
         ("quant-regime", "quant-timing"),
+        ("quant-regime", "quant-strategy-adapters"),
+        ("quant-timing", "quant-strategy-adapters"),
         ("quant-timing", "quant-paper-sim"),
         ("quant-paper-sim", "quant-risk-monitor"),
         ("quant-crypto-research", "quant-cta"),
